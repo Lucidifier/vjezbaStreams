@@ -13,8 +13,10 @@ public class Main {
             copyFile();
         } catch(IOException e) {
             System.out.println("neki error");
+            main();
         } catch(Exception e) {
             System.out.println(e.getMessage());
+            main();
         }
     }
 
@@ -22,20 +24,26 @@ public class Main {
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
         System.out.println("unesi path do fajla kojeg zelis kopirati: ");
         String unosInputPath = reader.readLine();
-        System.out.println("unesi path gdje zelis da  fajl bude");
-        String unosOutputPath = reader.readLine();
-        reader.close();
         File inputPath = new File(unosInputPath);
-        File outputPath = new File(unosOutputPath);
-
         if((!inputPath.exists()) && (!inputPath.isFile())) {
             throw new Exception("nisi odabrao dobar path, ili file ne postoji...");
         }
-        if(!inputPath.isHidden()) {
+        if(inputPath.isDirectory()) {
+            throw new Exception("ne mozes  kopirati direktorij...");
+        }
+        if(inputPath.isHidden()) {
             throw new Exception("file koji si odabrao je sakriven...");
         }
-        if(!inputPath.canRead()) {
+        if((!inputPath.canRead()) && (!inputPath.canWrite())) {
             throw new Exception("aplikacija nema ovlasti pristupiti fileu...");
+        }
+
+        System.out.println("unesi path gdje zelis da  fajl bude");
+        String unosOutputPath = reader.readLine();
+        reader.close();
+        File outputPath = new File(unosOutputPath);
+        if((!outputPath.exists()) && (!outputPath.isFile())) {
+            throw new Exception("nije moguce premjestiti file u taj direktorij...");
         }
 
         System.out.println(unosInputPath + unosOutputPath);
@@ -48,6 +56,9 @@ public class Main {
         }
         in.close();
         out.close();
-    }
 
+        if(outputPath.exists() && outputPath.isFile()) {
+            inputPath.delete();
+        }
+    }
 }
