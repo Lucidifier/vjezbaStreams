@@ -12,7 +12,7 @@ public class Main {
         try{
             copyFile();
         } catch(IOException e) {
-            System.out.println("neki error");
+            System.out.println(e.getMessage());
             main();
         } catch(Exception e) {
             System.out.println(e.getMessage());
@@ -42,11 +42,9 @@ public class Main {
         String unosOutputPath = reader.readLine();
         reader.close();
         File outputPath = new File(unosOutputPath);
-        if((!outputPath.exists()) && (!outputPath.isFile())) {
+        /*if((!outputPath.exists()) && (!outputPath.isFile())) {
             throw new Exception("nije moguce premjestiti file u taj direktorij...");
-        }
-
-        System.out.println(unosInputPath + unosOutputPath);
+        }*/
 
         FileInputStream in = new FileInputStream(inputPath);
         FileOutputStream out = new FileOutputStream(outputPath);
