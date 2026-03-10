@@ -1,16 +1,11 @@
 import java.io.*;
-//canRead
-//canWrite
-//isInvalid
-//exists
-//delete
-//FileInputStream
-//read()
+import java.util.Arrays;
 
 public class Main {
     public static void main(String... args) {
         try{
             copyFile();
+            System.out.println("file izrezan i kopiran...");
         } catch(IOException e) {
             System.out.println(e.getMessage());
             main();
@@ -25,7 +20,7 @@ public class Main {
         System.out.println("unesi path do fajla kojeg zelis kopirati: ");
         String unosInputPath = reader.readLine();
         File inputPath = new File(unosInputPath);
-        if((!inputPath.exists()) && (!inputPath.isFile())) {
+        if((!inputPath.exists()) || (!inputPath.isFile())) {
             throw new Exception("nisi odabrao dobar path, ili file ne postoji...");
         }
         if(inputPath.isDirectory()) {
@@ -40,12 +35,20 @@ public class Main {
 
         System.out.println("unesi path gdje zelis da  fajl bude");
         String unosOutputPath = reader.readLine();
-        reader.close();
-        File outputPath = new File(unosOutputPath);
-        /*if((!outputPath.exists()) && (!outputPath.isFile())) {
-            throw new Exception("nije moguce premjestiti file u taj direktorij...");
-        }*/
 
+
+        //provjera je li unesen dobar output direktorij
+        String[] poljeUnosa = unosOutputPath.split("\\\\");
+        String[] novoPoljeUnosa = Arrays.copyOf(poljeUnosa, poljeUnosa.length -1);
+        String outputPathProvjera = String.join("\\", novoPoljeUnosa);
+        File outputPathProvjeraFile = new File(outputPathProvjera);
+        if(!outputPathProvjeraFile.exists() ) {
+            throw new Exception("nisi upisao dobar direktorij...");
+        }
+        //C:\Users\Prava Inteligencija\Desktop\testIn\asd.rtf
+        //C:\Users\Prava Inteligencija\Desktop\testOut\asd.rtf
+
+        File outputPath = new File(unosOutputPath);
         FileInputStream in = new FileInputStream(inputPath);
         FileOutputStream out = new FileOutputStream(outputPath);
         int c;
@@ -54,6 +57,7 @@ public class Main {
         }
         in.close();
         out.close();
+        reader.close();
 
         if(outputPath.exists() && outputPath.isFile()) {
             inputPath.delete();
